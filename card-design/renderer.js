@@ -12,9 +12,9 @@ function parts(c,keywords={}){
  const colon=text.indexOf('：');if(colon!==-1){const k=text.slice(0,colon),t={'閃亮登場':'打出時','突襲':'戰鬥開始','亡語':'陣亡時','光環':'存活時','屹立':'負傷時'}[k];return [k+(t?' · '+t:''),text.slice(colon+1)]}
  const prefix=['每回合戰鬥開始時，','戰鬥開始時，','本輪戰鬥，','戰鬥中，','打出的當回合，'].find(t=>text.startsWith(t));return prefix?[prefix.slice(0,-1),text.slice(prefix.length)]:['能力效果',text];
 }
-function render(c,{back=false,mini=false,image='',keywords={},story}={}){
+function render(c,{back=false,mini=false,image='',keywords={},story,spirit=false}={}){
  const [accent,ink]=palettes[key(c)]||palettes.action;
- const head=`<article class="ec-card${back?' ec-back':''}${mini?' ec-mini':''}" data-card-id="${escape(c.id)}" style="--accent:${accent};--ink:${ink}" aria-label="${escape(c.name)}${back?'背面':'正面'}">`;
+ const head=`<article class="ec-card${back?' ec-back':''}${mini?' ec-mini':''}${spirit&&!back?' ec-spirit':''}" data-card-id="${escape(c.id)}" style="--accent:${accent};--ink:${ink}" aria-label="${escape(c.name)}${back?'背面':'正面'}">`;
  const footer=`<footer class="ec-footer"><span>${!back&&c.type==='unit'?icon('star')+(c.star??(c.id.startsWith('token_')?0:1))+' 星':''}</span><span class="ec-brand">島嶼生態保衛戰</span><span>${side(c)}</span></footer>`;
  if(back)return head+`<header class="ec-back-top">淮德島</header><div class="ec-back-heading">${islandMark}<h3>${escape(c.name)}</h3><p>${kind(c)}</p></div><section class="ec-story"><p>${escape(story??narratives[c.id]?.[0]??'這是島嶼生態保衛戰的遊戲角色。')}</p></section>${footer}</article>`;
  const cost=c.id==='divine'||c.id.startsWith('token_')?`<span class="ec-cost special">${c.id==='divine'?'餽贈':'衍生'}</span>`:`<span class="ec-cost" aria-label="費用 ${c.cost}"><b>${c.cost??0}</b>${icon('coin')}<small>費用</small></span>`;

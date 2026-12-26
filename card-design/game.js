@@ -3,7 +3,9 @@ function cardOptionsV44(c){
  const visual=visualProject.cards[visualCardId(c)]||fallbackVisual(c);
  const keywords=Object.fromEntries(cardKeywordEntries(c).map(k=>[k.name,k.definition]));
  const story=visual.intro&&visual.intro!==defaultIntro(c)?visual.intro:undefined;
- return {image:resolveVisualAsset(c,visual,'frontLarge'),keywords,story};
+ const spirit=c.type==='unit'&&c.faction==='native'&&c.star===4?FOUR_STAR_ART[c.id]:null;
+ const image=spirit&&!failedImageSources.has(spirit)?spirit:resolveVisualAsset(c,visual,'frontLarge');
+ return {image,keywords,story,spirit:!!spirit&&image===spirit};
 }
 function cardModelV44(c){const visual=visualProject.cards[visualCardId(c)]||fallbackVisual(c);return {...c,name:visual.title||c.name,text:gameEffectText(c)}}
 function miniCardV44(c){return CardDesignV44.render(cardModelV44(c),{...cardOptionsV44(c),mini:true})}

@@ -1,4 +1,6 @@
 .ec-card{--paper:#f3f5ec;--cream:#f4e7bd;box-sizing:border-box;width:420px;height:586.666667px;border:14px solid var(--ink);border-bottom:0;border-radius:26px;background:var(--ink);color:var(--ink);font-family:Huninn,'Microsoft JhengHei',sans-serif;display:flex;flex-direction:column;position:relative;text-align:left;overflow:hidden;font-weight:400;isolation:isolate}
+.ec-card.ec-spirit{outline:5px solid #efbf59;outline-offset:-5px}
+.ec-card.ec-mini.ec-spirit{outline-width:2px;outline-offset:-2px}
 .ec-card *{box-sizing:border-box}.ec-card h3,.ec-card h4,.ec-card p{margin:0}.ec-card .icon{width:17px;height:17px;display:inline-block;vertical-align:middle;flex:none}
 .ec-art{position:relative;flex:1;min-height:0;background:var(--ink);border-radius:12px 12px 0 0;overflow:hidden;display:flex;justify-content:center}.ec-art img{display:block;width:100%;height:100%;object-fit:contain;min-height:0}
 .ec-cost{position:absolute;z-index:1;top:0;left:0;background:var(--ink);color:var(--cream);border-radius:0 0 25px 0;padding:1px 12px 8px 2px;min-width:64px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px}.ec-cost b{font-size:40px;line-height:1}.ec-cost small{width:100%;text-align:center;font-size:12px}.ec-cost.special{font-size:17px;min-width:60px;padding:9px}

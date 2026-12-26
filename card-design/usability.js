@@ -135,11 +135,11 @@ function styleEditorV46(){
 }
 document.addEventListener('DOMContentLoaded',()=>{
  $('embeddedEditor')?.addEventListener('load',styleEditorV46);
- document.title='島嶼生態保衛戰｜V46';
+ document.title='島嶼生態保衛戰｜V47 四星精靈';
  // Keep the profile action away from a long character name below the portrait.
  const rename=$('v22Rename'),next=$('v22Next');if(rename&&next)next.before(rename);
  const footer=document.querySelector('#menuScreen .v20-menu-footer');
- if(footer){const walker=document.createTreeWalker(footer,NodeFilter.SHOW_TEXT);while(walker.nextNode())walker.currentNode.textContent=walker.currentNode.textContent.replace('戰場 V45','介面 V46')}
+ if(footer){const walker=document.createTreeWalker(footer,NodeFilter.SHOW_TEXT);while(walker.nextNode())walker.currentNode.textContent=walker.currentNode.textContent.replace('戰場 V45','四星精靈 V47')}
  for(const [selector,text] of [['.v20-hero-actions .primary','劇情與五階段教學'],['.v20-hero-actions .secondary','略過教學，開始八回合挑戰']]){
   const button=document.querySelector('#menuScreen '+selector);if(button){const wrap=document.createElement('div'),note=document.createElement('span');button.before(wrap);wrap.append(button);note.className='v46-entry-note';note.textContent=text;wrap.append(note)}
  }
